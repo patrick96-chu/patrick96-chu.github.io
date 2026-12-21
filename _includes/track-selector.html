@@ -1,0 +1,12 @@
+<nav class="portfolio-tracks" aria-label="Project order">
+  {% assign tracks = "All Projects|Robotics &amp; Mechatronics|Computer Engineering" | split: "|" %}
+  {% assign paths = "/|/robotics/|/computing/" | split: "|" %}
+  {% for label in tracks %}
+    {% assign path = paths[forloop.index0] %}
+    {% if page.url == path %}
+      <span aria-current="page">{{ label }}</span>
+    {% else %}
+      <a href="{{ path }}">{{ label }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>

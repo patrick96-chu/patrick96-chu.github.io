@@ -1,0 +1,35 @@
+.portfolio-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.875rem;
+
+  > * {
+    padding: 0 0.75rem;
+    margin: 0.25rem 0;
+  }
+
+  > :first-child {
+    padding-left: 0;
+  }
+
+  > * + * {
+    border-left: 1px solid $border-color;
+  }
+
+  [aria-current] {
+    color: $body-heading-color;
+    font-weight: 600;
+  }
+
+  @media (max-width: 36rem) {
+    flex-wrap: nowrap;
+    text-align: center;
+
+    > * {
+      flex: 1;
+      padding: 0 0.35rem;
+      overflow-wrap: anywhere;
+    }
+  }
+}
