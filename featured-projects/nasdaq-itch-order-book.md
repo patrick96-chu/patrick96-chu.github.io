@@ -2,7 +2,7 @@
 layout: default
 title: FPGA Order Book
 parent: Featured Projects
-nav_order: 1
+nav_order: 2
 ---
 
 # FPGA NASDAQ ITCH Parser + Order Book
@@ -33,7 +33,7 @@ A SystemVerilog project designing an FPGA design to parse the NASDAQ ITCH 5.0 pr
 
 ### Problem Context & Hardware Motivation
 
-In high-frequency trading (HFT), firms must process incoming market data and calculate orders to send back to the exchange's matching engine. Latency is critical here; a firm that has a shorter tick-to-trade latency is able to capture a better price / queue position. A traditional CPU-based approach processes sequentially through an OS stack, leading to latency spikes on cache misses, context switches, etc. Meanwhile, a hardware-based approach with FPGAs can process data in parallel and directly on the silicon, cutting down latency from microseconds/milliseconds to nanoseconds. 
+In high-frequency trading (HFT), firms must process incoming market data and calculate orders to send back to the exchange's matching engine. Latency is critical here; a firm that has a shorter tick-to-trade latency is able to capture a better price / queue position. A traditional CPU-based approach processes sequentially through an OS stack, leading to latency spikes on cache misses, context switches, etc. Meanwhile, a hardware-based approach with FPGAs can process data in parallel and directly on the silicon, cutting down latency from microseconds/milliseconds to nanoseconds.
 
 ## Table of Contents
 {: .no_toc .text-delta }
@@ -201,4 +201,3 @@ The final design met timing constraints:
 <img src="/assets/Resource Utilization 2.png" width="400" alt="Resource Utilization">
 
 *Resource Utilization*
-
