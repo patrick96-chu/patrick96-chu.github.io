@@ -1,0 +1,13 @@
+<figure style="margin: 1em 0">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; text-align: center">
+    {% assign stages = include.stages | split: "|" %}
+    {% for stage in stages %}
+      {% assign diagram = include.prefix | append: forloop.index0 | append: include.extension %}
+      <a href="{{ diagram }}" style="flex: 1 1 120px; max-width: 190px; font-size: 0.85em">
+        <img src="{{ diagram }}" alt="JFA on a 16 × 16 grid, {{ stage | downcase }}" style="display: block; width: 100%; margin-bottom: 0.25rem">
+        {{ forloop.index }}. {{ stage }}
+      </a>
+    {% endfor %}
+  </div>
+  <figcaption><em>{{ include.caption }}</em></figcaption>
+</figure>
