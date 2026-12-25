@@ -1,4 +1,6 @@
 # List in general homepage order. Files live in _includes/projects/.
+- file: sonify.md
+  track: computing
 - file: nasdaq-itch-order-book.md
   track: computing
 - file: ftc-itd-robot.md
