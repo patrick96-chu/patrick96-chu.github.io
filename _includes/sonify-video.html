@@ -1,0 +1,8 @@
+<figure style="margin: 1em 0">
+  <video controls playsinline preload="none" width="800" height="450" style="max-width: 100%; height: auto"
+         aria-label="{{ include.title }}" poster="/assets/sonify/{{ include.clip }}.jpg"
+         src="/assets/sonify/{{ include.clip }}.mp4">
+    <a href="/assets/sonify/{{ include.clip }}.mp4">{{ include.title }}</a>
+  </video>
+  <figcaption><em>{{ include.caption }}</em></figcaption>
+</figure>

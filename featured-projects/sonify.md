@@ -58,6 +58,8 @@ Bing-Dong implemented the two pixel assignment algorithms. Allen implemented the
 
 We load the source and target images over UART or capture them with an OV5640 camera. The camera pipeline downsamples each frame by averaging 4 × 4 pixel blocks. Both paths feed a shared FIFO and DDR3 image writer. Once both images are loaded, the optimizer computes the pixel permutation.
 
+{% include sonify-video.html clip="camera" title="Sonify camera input and HDMI output" caption="We capture both the source and target images with the OV5640. The FPGA computes the permutation and animates it on the HDMI display." %}
+
 ### Image Optimization
 
 For source pixel $i$ and destination $j$, the assignment cost is
@@ -199,6 +201,8 @@ Once optimization finishes, the scheduler steps through `INTPOL`, `JFA`, and `RE
 3. **READY:** Wait for the HDMI FIFO to receive the last line of the current display frame before switching the front and back buffers.
 
 For a normalized frame index $t$ between 0 and 1, the interpolator computes a single weight $w(t)$ for all seeds in the frame. Linear interpolation uses $w(t) = t$, while cubic interpolation uses $w(t) = 3t^2 - 2t^3$. The cubic mode starts and ends at zero velocity and reaches 1.5× the linear velocity halfway through the animation.
+
+{% include sonify-video.html clip="interpolation" title="Linear and cubic interpolation on the FPGA" caption="Linear vs. cubic interpolation on the FPGA. Watch how quickly the pixels start moving and how they slow down as the portrait comes into focus." %}
 
 ### DDR3 Burst Scheduling
 
