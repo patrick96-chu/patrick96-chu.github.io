@@ -21,6 +21,8 @@ nav_order: 1
 
 Given a source image and a target image, both at 320x180 resolution, Sonify rearranges the pixels of the source image to resemble the target. Permuted pixels keep their original RGB value and move to unique destinations. The FPGA optimizes the assignment based on both the color difference at the destination and the distance the pixel travels.
 
+The original idea and pixel assignment algorithm come from SPu7Nix's [Obamify](https://obamify.com/) ([source code](https://github.com/Spu7Nix/obamify)). We adapted the algorithm for the FPGA and built a hardware pipeline to animate the resulting permutation in real time.
+
 We animate the permutation over 128 timesteps. Each moving pixel acts as a seed in a Voronoi diagram. For each pixel on the 720p display, the Jump Flooding Algorithm (JFA) approximates the nearest seed and assigns its color to that pixel.
 
 ### My Contributions
